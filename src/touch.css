@@ -1,0 +1,19 @@
+#touch{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#touch[hidden]{display:none}
+#touch .look{position:absolute;inset:0 0 0 40%}
+#touch .stick{position:absolute;left:24px;bottom:24px;width:132px;height:132px;border-radius:50%;background:#10171e66;border:1px solid #f4ecdc55}
+#touch .stick i{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:#f4ecdcaa}
+#touch button{position:absolute;width:64px;height:64px;border-radius:50%;border:1px solid #f4ecdc88;background:#10171e88;color:#f4ecdc;font:600 14px system-ui}
+#touch [data-hold=Space]{right:24px;bottom:112px}
+#touch [data-hold=KeyC]{right:24px;bottom:32px}
+#touch [data-hold=ShiftLeft]{right:104px;bottom:32px}
+#touch [data-hold=KeyE]{right:104px;bottom:112px;border-color:#ffb13b}
+#touch [data-hold=Escape]{right:16px;top:14px;height:40px;border-radius:20px}
+#touch [data-hold=KeyG]{right:184px;bottom:72px;border-color:#ff8a5c}
+#touch :is([data-hold=KeyQ],[data-hold=KeyR],[data-hold=Enter]){right:16px;top:66px;height:42px;border-radius:21px}
+#touch [data-hold=KeyR]{right:90px}
+#touch [data-hold=Enter]{right:90px;top:14px;border-color:#ffb13b}
+@media (orientation:portrait){
+ #touch :is([data-hold=KeyQ],[data-hold=KeyR]){top:auto;bottom:200px}
+ #touch [data-hold=KeyG]{right:164px;bottom:200px;height:42px;border-radius:21px}
+}
