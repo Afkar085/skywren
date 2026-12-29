@@ -58,9 +58,17 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  const set=(state:State)=>{g.state=state;elapsed=0}
  const place=(i:number)=>{g.activeRescue=i;target.fromArray(C.points[i]);target.y+=R.anchor;g.distance=target.distanceTo(pos)}
  const playing=()=>!g.paused&&g.state!=='title'&&g.state!=='result'
+ const belowTerrace=()=>g.state==='workshop'&&g.grounded&&pos.y<terrace.y
+ function startOnTerrace(suited:boolean){
+ motion.reset()
+ pos.copy(terrace)
+ if(!suited)pos.z+=R.start
+ g.walking=g.grounded=true;g.suited=suited
+ ran=0
+ }
 
  function reset(mode:Mode){
- motion.reset();savedAt.clear();lost.clear();bonus=piece=wait=swing=lesson=waveNo=ran=0;toast='';swapAt=-1e9;airSwap=false
+ startOnTerrace(mode==='roam');savedAt.clear();lost.clear();bonus=piece=wait=swing=lesson=waveNo=0;toast='';swapAt=-1e9;airSwap=false
  clearFoes();fight.grinder=false;seenKills=fight.kills;partOn.fill(true);partAt.fill(-1e9);rest=0
  training=mode==='train'||mode==='play'&&!store.get('skyTaught')&&!['seed','manual','scene'].some(k=>params.has(k))
  Object.assign(g,{mode,pieces:R.ids.slice(),activeRescue:0,timer:0,score:0,kills:0,struck:false,saved:0,perfect:0,timeScore:0,won:false,rank:'',newBest:false,
@@ -70,8 +78,6 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  g.order=order(fixed===null?Math.random()*2**32:+fixed,fixed===null?store.get('skyOrder'):'')
  store.set('skyOrder',g.order.join())
  }
- pos.fromArray(C.points[0]);g.walking=g.grounded=true;g.suited=mode==='roam'
- if(!g.suited)pos.z+=R.start
  props.forEach((m,i)=>{m.position.fromArray(C.points[i]);m.position.y+=.5;m.rotation.set(0,0,0);m.material.color.setHex(GREY)})
  crown.position.y=roof.y+R.crownHigh
  if(mode==='roam')nest()
@@ -170,6 +176,7 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  if(s==='suitup'&&(k==='KeyE'||k==='Space')){launch();return}
  if(s==='won'&&(k==='KeyE'||k==='Enter')||s==='lost'&&(k==='KeyE'||k==='Enter')){toast='';set('result');return}
  if(k!=='KeyE')return
+ if(belowTerrace()){startOnTerrace(false);return}
  if(s==='workshop'&&onPlatform()){wait=total=store.get('skyIntro')?R.quick:R.intro;motion.stop();motion.faceNorth();start.copy(pos);set('suitup')}
  if(inReach()){if(s==='rescue'){if(!left())openWheel()}else if(s==='finale')recall()}
  }
@@ -343,6 +350,7 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  function promptText(){
  const s=g.state
  if(g.paused)return ''
+ if(belowTerrace())return isTouch?'Tap Use to return to the terrace':'E · Return to the terrace'
  if(!g.grounded&&['rescue','finale','boss','roam','train'].includes(s)&&Math.min(pos.x,pos.z,C.size-pos.x,C.size-pos.z)<C.edge+4)return 'Edge of the safe zone · Streets beyond are empty · Turn back'
  if(isTouch&&s==='workshop')return onPlatform()?'Tap Use to suit up':'Push the stick up to reach the amber circle'
  if(isTouch&&s==='suitup')return 'Tap Use to skip'
