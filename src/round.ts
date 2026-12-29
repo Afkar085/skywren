@@ -359,19 +359,24 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  if(s==='suitup')return 'E · Skip'
  if(s==='train')return (lesson===4?left()+' left · ':'')+'Enter · Skip training'
  if(s==='roam'){
+ if(isTouch&&g.suited)return g.grounded?'Hold Up to take off':''
  if(!g.grounded)return g.suited?'':clock-swapAt>.8?'F · Call your suit from the terrace!':''
  return !g.suited?'F · Call the suit from your terrace · B · Only jets and wings · Shift + W · Run':'Hold Space to take off · F suit off · 1–6 one part'
  }
  if(s==='rescue'||s==='finale'){
- const d=target.distanceTo(pos)
- if(d<=R.range&&(s==='finale'||!left()))return g.speed>=C.soft?'Release movement keys to brake':s==='finale'?'E · RECALL':'E · Save'
+ const d=target.distanceTo(pos),brake=isTouch?'Release the stick to brake':'Release movement keys to brake'
+ if(d<=R.range&&(s==='finale'||!left())){
+ if(g.speed>=C.soft)return brake
+ if(isTouch)return s==='finale'?'Tap Use to recall your suit':'Tap Use to save'
+ return s==='finale'?'E · RECALL':'E · Save'
+ }
  if(!g.pieces.includes(1))return 'Helmet gone · Follow the orange smoke'
- if(g.speed>=C.soft&&d<R.range+g.speed*g.speed/(2*C.brake)+g.speed*C.lag)return 'Release movement keys to brake'
- if(s==='finale')return 'Fly to the tower · E to recall your suit'
- if(g.index===0&&elapsed<R.low)return 'Fly to the marker · Left click to fire'
+ if(g.speed>=C.soft&&d<R.range+g.speed*g.speed/(2*C.brake)+g.speed*C.lag)return brake
+ if(s==='finale')return isTouch?'Fly to the tower · Tap Use to recall':'Fly to the tower · E to recall your suit'
+ if(g.index===0&&elapsed<R.low)return isTouch?'Fly to the marker · Hold Fire':'Fly to the marker · Left click to fire'
  return ''
  }
- if(s==='crown')return 'Hold W · Move the mouse to keep the dot inside the ring'
+ if(s==='crown')return isTouch?'Stick up · Drag the dot into the ring':'Hold W · Move the mouse to keep the dot inside the ring'
  return ''
  }
  function goal(){
@@ -386,7 +391,7 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  }
  return lessons[lesson]??''
  }
- if(s==='rescue'||s==='wheel')return `Rescue ${g.index+1} of ${R.count} · ${names[g.activeRescue]} · ${n?'Destroy '+many:s==='wheel'?'Choose a piece to leave here':'Fly close and press E'}`
+ if(s==='rescue'||s==='wheel')return `Rescue ${g.index+1} of ${R.count} · ${names[g.activeRescue]} · ${n?'Destroy '+many:s==='wheel'?'Choose a piece to leave here':isTouch?'Fly close and tap Use':'Fly close and press E'}`
  if(s==='locking')return `${labels[piece]} is locking on`
  if(s==='finale')return 'Final battle · Fly to the tower and call your suit home'
  if(s==='boss')return fight.bossHp>F.core?'Destroy the four glowing rings':'Its core is open · Shoot the head'

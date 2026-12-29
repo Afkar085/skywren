@@ -3,6 +3,14 @@ import {devices,expect,test} from '@playwright/test'
 const phone=devices['Pixel 7 landscape']
 test.use({viewport:phone.viewport,userAgent:phone.userAgent,hasTouch:true,isMobile:true,deviceScaleFactor:phone.deviceScaleFactor})
 const state=page=>page.evaluate(()=>{const {position:{x,y,z},...g}=window.__game;return {...g,x,y,z}})
+test('touch prompts keep keyboard suit controls available',async({page})=>{
+ await page.goto('/?scene=roam')
+ await expect(page.locator('#prompt')).toContainText('Hold Up to take off',{timeout:30000})
+ await page.keyboard.press('f')
+ expect((await state(page)).suited).toBe(false)
+ await page.keyboard.press('f')
+ expect((await state(page)).suited).toBe(true)
+})
 test('first visit can train and reach a rescue with touch alone',async({page})=>{
  await page.goto('/')
  await page.getByRole('button',{name:'Play',exact:true}).tap()
@@ -30,6 +38,7 @@ test('first visit can train and reach a rescue with touch alone',async({page})=>
  await expect(page.locator('#goal')).toContainText('Turn toward the orange arrow')
  await tap('Enter')
  await expect(page.locator('#goal')).toContainText('Rescue 1')
+ await expect(page.locator('#prompt')).toContainText('Hold Fire')
  await expect(page.locator('[data-hold=Enter]')).toBeHidden()
  await page.setViewportSize({width:412,height:839})
  await expect.poll(()=>page.evaluate(()=>innerWidth)).toBe(412)
@@ -61,7 +70,8 @@ test('phone message and touch controls',async({page})=>{
  await page.getByRole('button',{name:'Resume'}).tap();await page.waitForTimeout(100);expect((await state(page)).paused).toBe(false)
  await page.goto('/?scene=rescue&manual&seed=123');await page.waitForFunction(()=>window.__game?.frames>5)
  await page.evaluate(()=>{window.place({x:390,y:33,z:700});window.clearFoes();window.advance(1)})
- await page.locator('[data-hold=KeyE]').tap();await page.waitForTimeout(100);await page.locator('#wheel [data-id="2"]').tap()
+ await expect(page.locator('#prompt')).toContainText('Tap Use to save')
+ await page.locator('[data-hold=KeyE]').tap();await expect(page.locator('#wheel')).toContainText('Use cancels');await page.locator('#wheel [data-id="2"]').tap()
  expect((await state(page)).pieces).not.toContain(2);expect(errors).toEqual([])
  if(process.env.SHOTS)await page.goto('/?scene=rescue&seed=123').then(()=>page.waitForTimeout(800)).then(()=>page.screenshot({path:process.env.SHOTS+'/phone.png'}))
 })

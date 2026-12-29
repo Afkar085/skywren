@@ -1,6 +1,7 @@
 import './hud.css'
 import {R} from './config'
 import {best} from './rules'
+import {isTouch} from './touch'
 
 export const names=['Workshop','Footbridge','Clock tower','Observation wheel','Water tank','Cable car','Signal tower','Unfinished tower']
 export const labels=['','Helmet','Left arm','Right arm','Back unit','Left boot','Right boot']
@@ -43,7 +44,7 @@ export function createHud(root:HTMLElement,press:(key:string)=>void){
  const changed=(key:string,value:string)=>{if(shown.get(key)===value)return false;shown.set(key,value);return true}
  const text=(el:HTMLElement,value:string)=>{if(changed(el.id,value))el.textContent=value}
 
- const wheelButtons=(site:number,pieces:number[])=>'<div class="back"></div><em>Leave one piece<br>★ Best · +'+R.extra+' s<br>1–6 · E cancels</em>'+R.ids.map(id=>{
+ const wheelButtons=(site:number,pieces:number[])=>'<div class="back"></div><em>Leave one piece<br>★ Best · +'+R.extra+' s<br>'+(isTouch?'Use cancels':'1–6 · E cancels')+'</em>'+R.ids.map(id=>{
  const a=wheelAngle[id],x=Math.cos(a)*wheelRadius,y=Math.sin(a)*wheelRadius,good=best(site,id),left=pieces.includes(id)
  return `<button data-key="Digit${id}" data-id="${id}" class="${good?'best':''}" style="left:${x.toFixed()}px;top:${y.toFixed()}px"${left?'':' disabled'}>${id} ${labels[id]}<small>${!left?'in use':(good?'★ ':'')+lost[id]}</small></button>`
  }).join('')
