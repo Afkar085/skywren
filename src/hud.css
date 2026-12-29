@@ -1,5 +1,7 @@
 :root{--text:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--sign:'Bahnschrift','DIN Alternate','Avenir Next Condensed','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}
+/* The previous frame's canvas width must not enlarge the viewport on rotation. */
+canvas{display:block;max-width:100vw}
 #ui{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #111;font:16px/1.45 var(--text);color:#f4ecdc}
 #ui [hidden]{display:none!important}
 /* Drawn once while loading, almost invisible, so the first launch and the first wheel do not stutter. */
@@ -95,5 +97,33 @@
 #hurt.on{opacity:1;transition:none}
 #ui .menu.keys{grid-template-columns:auto 1fr auto 1fr}
 #ui section:has(.keys){width:min(88vw,640px)}
-@media (max-width:760px){#goal{font-size:14px;top:58px;max-width:70vw}#boss{top:104px}#ui .menu.keys{grid-template-columns:auto 1fr}}
-@media (max-height:480px){#goal{font-size:14px;top:8px;max-width:44vw;padding:4px 12px}#boss{top:46px}}
+/* Reserve equal space either side of the objective for the suit and timer. */
+@media (min-width:900px) and (max-height:620px){
+ #ui section:has(.keys){margin-left:4vw;width:min(64vw,640px)}
+}
+@media (max-width:1399px){
+ #hud{left:14px;gap:9px;padding:6px 10px}
+ #timer{font-size:34px;min-width:42px}
+ #suit{width:28px;height:44px}
+ #boost{width:88px}
+ #goal{max-width:min(680px,100vw - 448px);font-size:16px}
+ #toast:not(:empty){font-size:20px}
+}
+@media (max-width:940px){
+ #hud{left:8px;top:8px;gap:6px;padding:4px 7px}
+ #timer{font-size:27px;min-width:32px}
+ #suit{width:22px;height:36px}
+ #boost{width:64px}
+ #goal{font-size:14px;top:8px;max-width:calc(100vw - 344px)}
+ #goal:not(:empty){padding:4px 10px}
+ #boss{top:60px}
+ #toast:not(:empty){top:max(64px,17vh);font-size:16px}
+ #prompt:not(:empty){font-size:15px}
+}
+@media (max-width:620px){
+ #goal{top:60px;max-width:92vw}
+ #boss{top:108px}
+ #toast:not(:empty){top:126px}
+}
+@media (max-width:760px){#ui .menu.keys{grid-template-columns:auto 1fr}}
+@media (pointer:coarse) and (orientation:portrait){#prompt{bottom:252px}}

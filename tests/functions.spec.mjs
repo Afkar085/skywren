@@ -168,6 +168,14 @@ test('8 scan, marker, smoke without the helmet',async({page})=>{
  expect(await page.evaluate(()=>window.__marker.smoke)).toBe(true)
  expect((await press(page,'r')).scan).toBe(0)
 })
+test('the rescue objective clears the timer and boost gauge',async({page})=>{
+ await open(page,'?scene=rescue&manual&seed=123')
+ for(const [width,height] of [[1024,600],[1280,720],[864,360],[412,839]]){
+ await page.setViewportSize({width,height})
+ const hud=await page.locator('#hud').boundingBox(),goal=await page.locator('#goal').boundingBox()
+ expect(hud.x+hud.width<=goal.x||hud.y+hud.height<=goal.y).toBe(true)
+ }
+})
 test('9 each piece at each place',async({page})=>{
  test.setTimeout(480_000) // 36 rescues plus the search for each starting site.
  for(let site=1;site<=6;site++){

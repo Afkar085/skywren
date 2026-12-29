@@ -31,6 +31,10 @@ test('first visit can train and reach a rescue with touch alone',async({page})=>
  await tap('Enter')
  await expect(page.locator('#goal')).toContainText('Rescue 1')
  await expect(page.locator('[data-hold=Enter]')).toBeHidden()
+ await page.setViewportSize({width:412,height:839})
+ await expect.poll(()=>page.evaluate(()=>innerWidth)).toBe(412)
+ const prompt=await page.locator('#prompt').boundingBox(),fire=await page.locator('[data-hold=KeyG]').boundingBox()
+ expect(prompt.y+prompt.height).toBeLessThan(fire.y)
 })
 test('phone message and touch controls',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message))
