@@ -2,7 +2,7 @@ import * as T from 'three'
 import {C,F,R,S,TRAIN} from './config'
 import {createHud,labels,names,wheelAngle} from './hud'
 import {clearFoes,fight,left,scanFrom,startBoss,startWave,swarm} from './foes'
-import {drawMarker} from './marker'
+import {drawMarker,markerState} from './marker'
 import {loadOnHarness,best,finaleTime,lockTime,losses,order,pushNeeded,rank,recallProgress,recallTime,rescueTime,secondsScore,type Mode} from './rules'
 import {store} from './store'
 import {isTouch} from './touch'
@@ -378,7 +378,14 @@ export function setup(g:Player & typeof round,camera:T.PerspectiveCamera,motion:
  const s=g.state,n=left(),many=n===1?'1 machine':n+' machines'
  if(g.paused||s==='flight')return ''
  if(s==='workshop')return 'Get to your suit'
- if(s==='train')return lessons[lesson]??''
+ if(s==='train'){
+ if(g.grounded)return isTouch?'Hold Up to take off':'Hold Space to take off'
+ if(lesson===4&&!fight.locked&&g.distance>F.ring){
+ if(!markerState.onScreen)return 'Fight · Turn toward the orange arrow'
+ if(g.distance>F.range)return 'Fight · Fly closer to the practice machines'
+ }
+ return lessons[lesson]??''
+ }
  if(s==='rescue'||s==='wheel')return `Rescue ${g.index+1} of ${R.count} · ${names[g.activeRescue]} · ${n?'Destroy '+many:s==='wheel'?'Choose a piece to leave here':'Fly close and press E'}`
  if(s==='locking')return `${labels[piece]} is locking on`
  if(s==='finale')return 'Final battle · Fly to the tower and call your suit home'

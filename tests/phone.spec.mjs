@@ -27,7 +27,7 @@ test('first visit can train and reach a rescue with touch alone',async({page})=>
  await tap('KeyQ')
  await expect(page.locator('#goal')).toContainText('Scan')
  await tap('KeyR')
- await expect(page.locator('#goal')).toContainText('Fire')
+ await expect(page.locator('#goal')).toContainText('Turn toward the orange arrow')
  await tap('Enter')
  await expect(page.locator('#goal')).toContainText('Rescue 1')
  await expect(page.locator('[data-hold=Enter]')).toBeHidden()
