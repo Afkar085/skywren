@@ -1,12 +1,24 @@
 # SKYWREN
 
-[Play SKYWREN](https://afkar085.github.io/skywren/) · Best played on a computer with a mouse and keyboard.
+**The more of London you save, the less of your suit you have left.**
 
-![Zara flying over London](public/flight.jpg)
+[**▶ Play SKYWREN in your browser**](https://afkar085.github.io/skywren/) · About three minutes per round · No sign-in
 
-Save five places. Each one costs a piece of your suit.
+[![Zara hovering above the Thames in her winged rescue suit](public/flight.jpg)](https://afkar085.github.io/skywren/)
 
-Fly from Zara’s terrace, clear the digging machines and leave a piece behind to brace each rescue site. The star marks the fastest repair. At the unfinished tower, recall your pieces, destroy the Grinder and hold up the crown. A win unlocks Hard Mode.
+You’re Zara Wren, an engineer who built a flying suit on a rooftop terrace in London. Now a runaway tunnelling machine is shaking the city apart. Five places are about to give way, and the only thing strong enough to hold them together is the suit you’re wearing.
+
+## What would you give up first?
+
+Leave an arm to brace the footbridge and you’ll fire more slowly. Give up a boot and you’ll feel the suit lean as you lose speed. Leave your helmet at the signal tower and the markers disappear. Now you’re searching the skyline for orange smoke.
+
+Every piece you leave behind is still doing its job. **That’s why you can’t take it with you.**
+
+Save all five and you’ll have just one of your six pieces left for the flight to the unfinished tower. Once the crews take over, call everything back across London, face the Grinder and hold up the falling steel crown.
+
+[**Take your first flight →**](https://afkar085.github.io/skywren/) Best played on a computer with a mouse and keyboard.
+
+Start with **Play** for a short flight lesson. A star marks the quickest repair at each rescue. Win to unlock **Hard Mode**, or choose **Free Roam** to explore without a timer.
 
 ## Controls
 
